@@ -1,320 +1,708 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gaurav Portfolio</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gaurav Jangid — DevOps &amp; Web Developer</title>
+  <meta name="description" content="Portfolio of Gaurav Jangid — B.Tech Student (6th Sem) at Arya College of Engineering, Jaipur. Focused on DevOps, Web Development, DSA, and Hackathons.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('gj-theme');
+        if (saved === 'light') {
+          document.documentElement.setAttribute('data-theme', 'light');
+        } else {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
-    <div class="code-overlay" aria-hidden="true">
-        <div class="code-visual">
-            <pre><code><span class="keyword">import</span> React <span class="keyword">from</span> 'react';
-<span class="keyword">import</span> { useState, useEffect } <span class="keyword">from</span> 'react';
+  <!-- Subtle architectural grid & ambient glow -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
 
-<span class="keyword">const</span> data = [
-  { name: 'AI' },
-  { name: 'Cyber' },
-  { name: 'Security' }
-];
+  <a class="skip-link" href="#main">Skip to content</a>
 
-<span class="keyword">function</span> App() {
-  <span class="keyword">const</span> [state, setState] = useState(null);
-  <span class="keyword">return</span> <span class="tag">&lt;div className="app"&gt;</span>...
-}
+  <!-- Navbar -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Gaurav Jangid Home">
+        <span class="brand-mark" aria-hidden="true">GJ</span>
+        <span class="brand-text">Gaurav <span class="brand-accent">Jangid</span></span>
+      </a>
 
-<span class="keyword">class</span> Server {
-  <span class="keyword">async</span> fetchData() {
-    <span class="keyword">const</span> res = await fetch('/api');
-    <span class="keyword">return</span> res.json();
-  }
-}
-            </code></pre>
-            <pre><code><span class="keyword">const</span> config = {
-  language: 'Python',
-  framework: 'Django',
-  tools: ['Linux', 'Docker', 'SQL']
-};
+      <nav class="nav" id="navMenu" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#journey">Hackathons</a>
+        <a href="#contact">Contact</a>
+      </nav>
 
-<span class="keyword">def</span> compute():
-  <span class="keyword">for</span> i <span class="keyword">in</span> range(0, 10):
-    print('AI pipeline', i)
+      <div class="header-actions">
+        <button type="button" class="cmd-trigger mono" id="cmdOpenBtn" aria-label="Open command menu">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <span>Menu</span>
+          <kbd>Ctrl K</kbd>
+        </button>
 
-<span class="keyword">class</span> Network:
-  <span class="keyword">pass</span>
-            </code></pre>
-            <pre><code><span class="tag">&lt;section&gt;</span>
-  <span class="tag">&lt;h1&gt;</span>Cyber Security<span class="tag">&lt;/h1&gt;</span>
-  <span class="tag">&lt;p&gt;</span>Secure apps with monitoring<span class="tag">&lt;/p&gt;</span>
-<span class="tag">&lt;/section&gt;</span>
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Toggle theme" title="Toggle light/dark mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
 
-<span class="keyword">const</span> styles = {
-  display: 'grid',
-  color: '#ffd54a',
-  background: '#000'
-};
-            </code></pre>
-        </div>
+        <button type="button" class="icon-btn menu-btn" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navMenu">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
     </div>
-    <!-- Loader overlay -->
-    <div id="loader" class="loader">
-        <div class="loader-box">
-            <p class="loader-text">ACCESSING GAURAV'S DIGITAL UNIVERSE...</p>
-            <div class="progress">
-                <div class="progress-bar" id="progress-bar" style="width:0%"></div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="status-pill mono">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>6th Sem &middot; Arya College of Engineering &middot; Open to Internships</span>
+          </div>
+
+          <h1>
+            Building clean web apps &amp;
+            <span class="headline-muted">shipping reliable systems.</span>
+          </h1>
+
+          <p class="hero-lead">
+            I&rsquo;m <strong>Gaurav Jangid</strong>, a B.Tech student from Jaipur.
+            My core domain is <strong>DevOps</strong>&mdash;alongside full-stack web development,
+            consistent <strong>DSA</strong> practice, and building fast demos at <strong>hackathons</strong>.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary">
+              <span>Explore Projects</span>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M12 5l7 7-7 7"></path>
+              </svg>
+            </a>
+            <button type="button" class="btn btn-secondary" id="heroCopyEmail">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span>Copy Email</span>
+            </button>
+          </div>
+
+          <div class="hero-socials mono">
+            <a href="#" data-profile-link="github" target="_blank" rel="noopener">GitHub &nearr;</a>
+            <span class="sep">&middot;</span>
+            <a href="#" data-profile-link="linkedin" target="_blank" rel="noopener">LinkedIn &nearr;</a>
+            <span class="sep">&middot;</span>
+            <a href="#" data-profile-link="leetcode" target="_blank" rel="noopener">DSA Profile &nearr;</a>
+          </div>
+        </div>
+
+        <!-- Right Interactive Workbench Card -->
+        <aside class="workbench spotlight-card reveal" aria-label="Developer configuration preview">
+          <div class="workbench-top">
+            <div class="win-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
             </div>
-            <p class="percent" id="progress-percent">0%</p>
-        </div>
-    </div>
-
-    <!-- Welcome modal removed per user request -->
-
-    <div class="overlay">
-        <nav>
-            <h1 class="logo">GAURAV</h1>
-            <div class="menu-toggle">☰</div>
-            <ul>
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#project">Projects</a></li>
-                <li><a href="#experience">Experience</a></li>
-                <li><a href="#certifications">Certifications</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </nav>
-
-        <main>
-            <section id="home" class="hero">
-                <div class="hero-inner">
-                    <div class="hero-photo-wrap">
-                        <img src="My Photo copy 2.jpeg" alt="Gaurav Jangid portrait" class="hero-photo">
-                    </div>
-                    <div class="hero-badge">AI • Cyber Security • Full-Stack • DevOps</div>
-                    <h1 class="hero-title">Gaurav Jangid</h1>
-                    <p class="hero-sub">Building secure, reliable digital products with a focus on AI, software engineering, and modern web development.</p>
-                    <div class="typing"><span id="typed"></span><span class="cursor">|</span></div>
-                    <div class="hero-cta">
-                        <a href="#project" class="btn">View Projects</a>
-                        <a href="#contact" class="btn">Contact Me</a>
-                        <a href="/Gaurav_Jangid_Resume.pdf" class="btn" download>Download Resume</a>
-                    </div>
-                </div>
-            </section>
-
-            <section id="about" class="section about">
-                <h2 class="section-title">About Me</h2>
-                <p class="section-copy">A focused developer building secure, scalable experiences with modern tools and thoughtful engineering.</p>
-                <div class="about-grid">
-                    <div class="card glass">
-                        <h3>Profile</h3>
-                        <p>Passionate about combining AI, cybersecurity, and web development to create reliable systems.</p>
-                    </div>
-                    <div class="card glass">
-                        <h3>Education</h3>
-                        <p>B.Tech candidate with a solid foundation in software engineering, data structures, and emerging technologies.</p>
-                    </div>
-                    <div class="card glass">
-                        <h3>Focus</h3>
-                        <p>Actively seeking opportunities where I can contribute to meaningful products and grow in product-driven teams.</p>
-                    </div>
-                </div>
-            </section>
-
-            <section id="highlights" class="section">
-                <h2 class="section-title">What I Bring</h2>
-                <p class="section-copy">I combine practical engineering with product thinking to build reliable, secure, and user-focused digital experiences.</p>
-                <div class="highlights-grid">
-                    <div class="highlight-card glass">
-                        <h3>Secure development</h3>
-                        <p>Comfortable building with security awareness in mind from the start.</p>
-                    </div>
-                    <div class="highlight-card glass">
-                        <h3>Full-stack delivery</h3>
-                        <p>From frontend interfaces to backend logic and database integration.</p>
-                    </div>
-                    <div class="highlight-card glass">
-                        <h3>AI-ready thinking</h3>
-                        <p>Interested in combining modern tools with intelligent, scalable products.</p>
-                    </div>
-                </div>
-            </section>
-
-            <section id="skills" class="section skills-section">
-                <h2 class="section-title">Skills</h2>
-                <p class="section-copy">Core tools and technologies I use across development, automation, AI, and security workflows.</p>
-                <div class="skills-panel">
-                    <div class="skills-tabs">
-                        <button class="skill-tab active" data-target="skill-languages">Languages</button>
-                        <button class="skill-tab" data-target="skill-frameworks">Frameworks</button>
-                        <button class="skill-tab" data-target="skill-databases">Databases</button>
-                        <button class="skill-tab" data-target="skill-tools">DevOps & Tools</button>
-                        <button class="skill-tab" data-target="skill-security">Cyber Security</button>
-                    </div>
-                    <div class="skills-content">
-                        <div id="skill-languages" class="skill-panel active languages">
-                            <div class="skill-card">C</div>
-                            <div class="skill-card">Python</div>
-                            <div class="skill-card">Java</div>
-                            <div class="skill-card">HTML</div>
-                            <div class="skill-card">CSS</div>
-                            <div class="skill-card">JavaScript</div>
-                        </div>
-                        <div id="skill-frameworks" class="skill-panel frameworks">
-                            <div class="skill-card">React.js</div>
-                            <div class="skill-card">Node.js</div>
-                            <div class="skill-card">Express.js</div>
-                            <div class="skill-card">Bootstrap</div>
-                            <div class="skill-card">Tailwind CSS</div>
-                            <div class="skill-card">Vite</div>
-                        </div>
-                        <div id="skill-databases" class="skill-panel databases">
-                            <div class="skill-card">MySQL</div>
-                            <div class="skill-card">MongoDB</div>
-                        </div>
-                        <div id="skill-tools" class="skill-panel tools">
-                            <div class="skill-card">Docker</div>
-                            <div class="skill-card">Linux</div>
-                            <div class="skill-card">GitHub Actions</div>
-                            <div class="skill-card">CI/CD</div>
-                            <div class="skill-card">Git</div>
-                            <div class="skill-card">Postman</div>
-                        </div>
-                        <div id="skill-security" class="skill-panel security">
-                            <div class="skill-card">Kali Linux</div>
-                            <div class="skill-card">Burp Suite</div>
-                            <div class="skill-card">Nmap</div>
-                            <div class="skill-card">Wireshark</div>
-                            <div class="skill-card">Metasploit</div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <section id="project" class="section projects-section">
-                <h2 class="section-title">Selected Projects</h2>
-                <p class="section-copy">A few hands-on builds that reflect a practical approach to product development and clean execution.</p>
-                <div class="projects">
-                    <div class="project-card">
-                        <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=800&auto=format&fit=crop" alt="Expense Tracker">
-                        <h3>Smart Expense Tracker</h3>
-                        <p>Built a simple finance dashboard for tracking spending and budgets more clearly.</p>
-                        <p class="project-detail"><span>Problem</span> Expense tracking was manual and hard to review.</p>
-                        <p class="project-detail"><span>Solution</span> Added categorized tracking, analytics, and budget visibility.</p>
-                        <p class="tech">React · Node.js · MongoDB</p>
-                    </div>
-                    <div class="project-card">
-                        <img src="https://images.unsplash.com/photo-1542831371-d531d36971e6?q=80&w=800&auto=format&fit=crop" alt="Manoj Jewellers">
-                        <h3>Manoj Jewellers Website</h3>
-                        <p>Designed a polished product landing experience for a jewellery business.</p>
-                        <p class="project-detail"><span>Problem</span> The existing online presence felt basic and lacked structure.</p>
-                        <p class="project-detail"><span>Solution</span> Built a clean, modern layout focused on browsing and conversion.</p>
-                        <p class="tech">HTML · CSS · JavaScript</p>
-                    </div>
-                    <div class="project-card">
-                        <img src="https://images.unsplash.com/photo-1526378721270-1f4b5a6f6d8a?q=80&w=800&auto=format&fit=crop" alt="Portfolio">
-                        <h3>Portfolio Website</h3>
-                        <p>Created a personal portfolio focused on clarity, visuals, and professional presentation.</p>
-                        <p class="project-detail"><span>Problem</span> A strong personal brand needed a more polished online presence.</p>
-                        <p class="project-detail"><span>Solution</span> Built a lightweight portfolio with strong structure and refined UI.</p>
-                        <p class="tech">HTML · CSS · JavaScript</p>
-                    </div>
-                </div>
-            </section>
-
-            <section id="experience" class="section">
-                <h2 class="section-title">Experience</h2>
-                <div class="timeline">
-                    <div class="timeline-item glass">
-                        <h4>Internship</h4>
-                        <p>Worked on web security audits and feature building.</p>
-                    </div>
-                    <div class="timeline-item glass">
-                        <h4>College Training</h4>
-                        <p>Advanced programming and ML workshops.</p>
-                    </div>
-                </div>
-            </section>
-
-            <section id="certifications" class="section">
-                <h2 class="section-title">Certifications</h2>
-                <p class="section-copy">Recognitions that reflect continued growth in software development, cybersecurity, and modern web technologies.</p>
-                <div class="certs-grid">
-                    <article class="cert-card glass">
-                        <img src="https://images.unsplash.com/photo-1516321497487-e288fb19713f?q=80&w=900&auto=format&fit=crop" alt="Python certificate preview">
-                        <div class="cert-content">
-                            <h3>Python Programming</h3>
-                            <p class="cert-org">Infosys</p>
-                            <p class="cert-date">Issued: May 2024</p>
-                            <p class="cert-desc">Practical programming skills with a strong focus on Python fundamentals.</p>
-                        </div>
-                    </article>
-                    <article class="cert-card glass">
-                        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=900&auto=format&fit=crop" alt="Web development certificate preview">
-                        <div class="cert-content">
-                            <h3>Web Development</h3>
-                            <p class="cert-org">Youngxcode</p>
-                            <p class="cert-date">Issued: Jan 2025</p>
-                            <p class="cert-desc">Modern frontend development with a strong emphasis on responsive design.</p>
-                        </div>
-                    </article>
-                    <article class="cert-card glass">
-                        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=900&auto=format&fit=crop" alt="Cybersecurity certificate preview">
-                        <div class="cert-content">
-                            <h3>Cybersecurity Foundations</h3>
-                            <p class="cert-org">Cyber Labs</p>
-                            <p class="cert-date">Issued: Mar 2025</p>
-                            <p class="cert-desc">Security awareness and ethical hacking principles for practical digital defense.</p>
-                        </div>
-                    </article>
-                    <article class="cert-card glass">
-                        <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=900&auto=format&fit=crop" alt="DevOps certificate preview">
-                        <div class="cert-content">
-                            <h3>DevOps Practices</h3>
-                            <p class="cert-org">Cloud Academy</p>
-                            <p class="cert-date">Issued: Jul 2025</p>
-                            <p class="cert-desc">Hands-on DevOps skills for CI/CD, automation, and cloud infrastructure deployment.</p>
-                        </div>
-                    </article>
-                </div>
-            </section>
-
-            <section id="contact" class="section contact-section">
-                <h2 class="section-title">Contact</h2>
-                <p class="section-copy">Open to internships, collaborations, and opportunities where I can contribute to impactful technology teams.</p>
-                <div class="contact-grid">
-                    <form id="contact-form" class="glass contact-form">
-                        <input type="text" name="name" placeholder="Your name" required>
-                        <input type="email" name="email" placeholder="Your email" required>
-                        <textarea name="message" rows="6" placeholder="Message" required></textarea>
-                        <button class="btn" type="submit">Send Message</button>
-                    </form>
-
-                    <div class="contact-info glass">
-                        <h3>Connect</h3>
-                        <p class="contact-intro">Open to internships, collaborations, and opportunities where I can contribute to impactful teams.</p>
-                        <div class="contact-links">
-                            <a class="contact-pill" href="/Gaurav_Jangid_Resume.pdf" download>Download Resume</a>
-                            <a class="contact-pill" href="https://github.com/gauravjangid" target="_blank">GitHub</a>
-                            <a class="contact-pill" href="https://www.linkedin.com/in/gaurav-jangid-604320353" target="_blank">LinkedIn</a>
-                            <a class="contact-pill" href="mailto:jangidgaurav51jg@gmail.com">Email</a>
-                        </div>
-                        <p class="contact-note">I usually reply within 1–2 days.</p>
-                    </div>
-                </div>
-            </section>
-        </main>
-
-        <div class="footer">
-            <div class="social-links">
-                <p>© 2026 Gaurav Jangid | Built with HTML, CSS, JavaScript</p>
+            <div class="workbench-tabs mono" role="tablist" aria-label="Config tabs">
+              <button type="button" class="wb-tab active" data-tab="profile" role="tab" aria-selected="true">profile.yml</button>
+              <button type="button" class="wb-tab" data-tab="pipeline" role="tab" aria-selected="false">deploy.yml</button>
+              <button type="button" class="wb-tab" data-tab="stack" role="tab" aria-selected="false">stack.json</button>
             </div>
-        </div>
-    </div>
+          </div>
 
+          <div class="workbench-body mono">
+            <div class="wb-panel active" data-panel="profile">
+              <pre><code><span class="c-key">name:</span> <span class="c-str">"Gaurav Jangid"</span>
+<span class="c-key">college:</span> <span class="c-str">"Arya College of Engineering"</span>
+<span class="c-key">location:</span> <span class="c-str">"Kukas, Jaipur"</span>
+<span class="c-key">semester:</span> <span class="c-num">6</span> <span class="c-muted"># B.Tech Student</span>
+
+<span class="c-key">focus:</span>
+  <span class="c-bullet">-</span> <span class="c-accent">DevOps &amp; Deployments</span>
+  <span class="c-bullet">-</span> <span class="c-str">Web Development</span>
+  <span class="c-bullet">-</span> <span class="c-str">DSA &amp; Problem Solving</span>
+  <span class="c-bullet">-</span> <span class="c-str">Hackathon Prototyping</span>
+
+<span class="c-key">availability:</span> <span class="c-ok">"open_to_internships"</span></code></pre>
+            </div>
+
+            <div class="wb-panel" data-panel="pipeline" hidden>
+              <div class="pipe-steps">
+                <div class="pipe-row">
+                  <span class="pipe-icon ok" aria-hidden="true"></span>
+                  <span class="pipe-name">01. git push origin main</span>
+                  <span class="pipe-tag">source</span>
+                </div>
+                <div class="pipe-row">
+                  <span class="pipe-icon ok" aria-hidden="true"></span>
+                  <span class="pipe-name">02. build &amp; lint checks</span>
+                  <span class="pipe-tag">ci</span>
+                </div>
+                <div class="pipe-row">
+                  <span class="pipe-icon ok" aria-hidden="true"></span>
+                  <span class="pipe-name">03. docker image build</span>
+                  <span class="pipe-tag">container</span>
+                </div>
+                <div class="pipe-row">
+                  <span class="pipe-icon live" aria-hidden="true"></span>
+                  <span class="pipe-name">04. render live deploy</span>
+                  <span class="pipe-tag ok-txt">healthy</span>
+                </div>
+              </div>
+              <p class="pipe-foot c-muted">Example workflow reflecting how I approach shipping apps cleanly.</p>
+            </div>
+
+            <div class="wb-panel" data-panel="stack" hidden>
+              <pre><code>{
+  <span class="c-key">"devops"</span>: [<span class="c-str">"Linux"</span>, <span class="c-str">"Git"</span>, <span class="c-str">"Docker"</span>, <span class="c-str">"CI/CD"</span>],
+  <span class="c-key">"web"</span>: [<span class="c-str">"HTML"</span>, <span class="c-str">"CSS"</span>, <span class="c-str">"JavaScript"</span>, <span class="c-str">"FastAPI"</span>],
+  <span class="c-key">"dsa"</span>: [<span class="c-str">"Trees"</span>, <span class="c-str">"Graphs"</span>, <span class="c-str">"DP"</span>, <span class="c-str">"Greedy"</span>],
+  <span class="c-key">"hosting"</span>: [<span class="c-str">"Render"</span>, <span class="c-str">"GitHub Pages"</span>]
+}</code></pre>
+            </div>
+          </div>
+
+          <div class="workbench-foot mono">
+            <span><span class="status-mini"></span> ready for new builds</span>
+            <span>utf-8 &middot; lf</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- About Bento -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker mono">01 / About</span>
+          <h2>Engineering from code to deployment</h2>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card bento-wide spotlight-card reveal">
+            <div class="bento-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="4 17 10 11 4 5"></polyline>
+                <line x1="12" y1="19" x2="20" y2="19"></line>
+              </svg>
+            </div>
+            <h3>Who I am</h3>
+            <p>
+              I&rsquo;m a <strong>B.Tech student (6th semester)</strong> at
+              <strong>Arya College of Engineering, Kukas, Jaipur</strong>. I like understanding both
+              sides of software: crafting clean, responsive interfaces that users actually enjoy, and
+              figuring out how to package, automate, and host apps so they run reliably in production.
+            </p>
+            <p>
+              Between college labs, I keep sharpening my fundamentals through <strong>DSA</strong>
+              and participate in <strong>hackathons</strong> to turn rough ideas into working demos
+              under real deadlines.
+            </p>
+          </article>
+
+          <article class="bento-card spotlight-card reveal">
+            <div class="bento-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                <path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5"></path>
+              </svg>
+            </div>
+            <span class="bento-meta mono">Education</span>
+            <h3>Arya College of Engineering</h3>
+            <p class="bento-sub">B.Tech Student &middot; 6th Semester &middot; Jaipur, Rajasthan</p>
+          </article>
+
+          <article class="bento-card spotlight-card reveal">
+            <div class="bento-icon accent-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="8" rx="2"></rect>
+                <rect x="2" y="14" width="20" height="8" rx="2"></rect>
+                <line x1="6" y1="6" x2="6.01" y2="6"></line>
+                <line x1="6" y1="18" x2="6.01" y2="18"></line>
+              </svg>
+            </div>
+            <span class="bento-meta mono">Primary Domain</span>
+            <h3>DevOps</h3>
+            <p class="bento-sub">Linux, Git workflows, Docker containers, CI/CD &amp; cloud hosting</p>
+          </article>
+
+          <article class="bento-card spotlight-card reveal">
+            <div class="bento-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 18l6-6-6-6"></path>
+                <path d="M8 6l-6 6 6 6"></path>
+              </svg>
+            </div>
+            <span class="bento-meta mono">Web &amp; Logic</span>
+            <h3>Web Dev + DSA</h3>
+            <p class="bento-sub">Responsive sites, REST APIs, FastAPI &amp; structured problem solving</p>
+          </article>
+
+          <article class="bento-card spotlight-card reveal">
+            <div class="bento-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+              </svg>
+            </div>
+            <span class="bento-meta mono">Sprints</span>
+            <h3>Hackathons</h3>
+            <p class="bento-sub">Rapid MVP building, deployment &amp; stage pitch collaboration</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker mono">02 / Toolkit</span>
+          <h2>Skills &amp; Technologies</h2>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-card spotlight-card reveal">
+            <div class="skill-card-head">
+              <h3>DevOps &amp; Infrastructure</h3>
+              <span class="pill-accent mono">Primary</span>
+            </div>
+            <p class="skill-note">Automating builds, managing environments, and shipping apps reliably.</p>
+            <div class="chip-wrap">
+              <span class="chip">Linux</span>
+              <span class="chip">Shell Scripting</span>
+              <span class="chip">Git &amp; GitHub</span>
+              <span class="chip">Docker</span>
+              <span class="chip">CI/CD Basics</span>
+              <span class="chip">Nginx</span>
+              <span class="chip">Networking</span>
+              <span class="chip">Render</span>
+            </div>
+          </div>
+
+          <div class="skill-card spotlight-card reveal">
+            <div class="skill-card-head">
+              <h3>Web Development</h3>
+              <span class="pill-muted mono">Build</span>
+            </div>
+            <p class="skill-note">Clean semantic frontends paired with lightweight, fast backends.</p>
+            <div class="chip-wrap">
+              <span class="chip">HTML5</span>
+              <span class="chip">CSS3</span>
+              <span class="chip">Flexbox &amp; Grid</span>
+              <span class="chip">JavaScript</span>
+              <span class="chip">Responsive UI</span>
+              <span class="chip">REST APIs</span>
+              <span class="chip">Python</span>
+              <span class="chip">FastAPI</span>
+            </div>
+          </div>
+
+          <div class="skill-card spotlight-card reveal">
+            <div class="skill-card-head">
+              <h3>DSA &amp; Fundamentals</h3>
+              <span class="pill-muted mono">Core</span>
+            </div>
+            <p class="skill-note">Structured problem solving and clean complexity trade-offs.</p>
+            <div class="chip-wrap">
+              <span class="chip">Arrays &amp; Strings</span>
+              <span class="chip">Hashing</span>
+              <span class="chip">Two Pointers</span>
+              <span class="chip">Linked Lists</span>
+              <span class="chip">Stacks &amp; Queues</span>
+              <span class="chip">Trees</span>
+              <span class="chip">Graphs</span>
+              <span class="chip">Dynamic Programming</span>
+            </div>
+          </div>
+
+          <div class="skill-card spotlight-card reveal">
+            <div class="skill-card-head">
+              <h3>Workflow &amp; Tools</h3>
+              <span class="pill-muted mono">Daily</span>
+            </div>
+            <p class="skill-note">The everyday setup I use for coding, debugging, and demos.</p>
+            <div class="chip-wrap">
+              <span class="chip">VS Code</span>
+              <span class="chip">PowerShell / Bash</span>
+              <span class="chip">Swagger / OpenAPI</span>
+              <span class="chip">Postman</span>
+              <span class="chip">Chrome DevTools</span>
+              <span class="chip">GitHub Pages</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-head section-head-split reveal">
+          <div>
+            <span class="section-kicker mono">03 / Work</span>
+            <h2>Selected Projects</h2>
+          </div>
+
+          <div class="filter-bar" role="tablist" aria-label="Filter projects">
+            <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
+            <button type="button" class="filter-btn" data-filter="hackathon" role="tab" aria-selected="false">Hackathon</button>
+            <button type="button" class="filter-btn" data-filter="web" role="tab" aria-selected="false">Web Dev</button>
+            <button type="button" class="filter-btn" data-filter="devops" role="tab" aria-selected="false">DevOps</button>
+            <button type="button" class="filter-btn" data-filter="dsa" role="tab" aria-selected="false">DSA</button>
+          </div>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Featured Project 1: ROOFWISE -->
+          <article class="project-card project-featured spotlight-card reveal" data-category="hackathon web devops">
+            <div class="project-preview preview-solar" aria-hidden="true">
+              <div class="mock-bar">
+                <span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span>
+                <span class="mock-url mono">prime-vectors.onrender.com/docs</span>
+              </div>
+              <div class="mock-solar-grid">
+                <div class="mock-stat">
+                  <span class="mono">SYSTEM SIZE</span>
+                  <strong>4.4 kW</strong>
+                  <small>8 &times; 550W panels</small>
+                </div>
+                <div class="mock-stat">
+                  <span class="mono">PVGIS YIELD</span>
+                  <strong>1,449.5</strong>
+                  <small>kWh / kW / yr</small>
+                </div>
+                <div class="mock-stat highlight">
+                  <span class="mono">PAYBACK</span>
+                  <strong>3.1 Yrs</strong>
+                  <small>Live ROI engine</small>
+                </div>
+                <div class="mock-roof-line">
+                  <span class="roof-cell"></span><span class="roof-cell"></span>
+                  <span class="roof-cell"></span><span class="roof-cell"></span>
+                  <span class="roof-cell"></span><span class="roof-cell"></span>
+                  <span class="roof-cell"></span><span class="roof-cell"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-content">
+              <div class="project-meta-row">
+                <span class="mono project-cat">Hackathon &middot; EN2-26 &middot; Team PRIME VECTORS</span>
+                <span class="pill-accent mono">Live API</span>
+              </div>
+              <h3>ROOFWISE (SolarScope 3D)</h3>
+              <p>
+                Rooftop solar sizing and live ROI calculation engine built for a hackathon. Combines
+                obstacle-aware roof estimation with live <strong>European Commission PVGIS 5.3</strong>
+                solar irradiance, JVVNL tariffs, PM Surya Ghar residential subsidy, commercial
+                accelerated depreciation, and downloadable CSV reports&mdash;hosted on Render via FastAPI.
+              </p>
+              <div class="chip-wrap compact">
+                <span class="chip mono">FastAPI</span>
+                <span class="chip mono">Python</span>
+                <span class="chip mono">PVGIS 5.3</span>
+                <span class="chip mono">Render</span>
+                <span class="chip mono">FinTech Engine</span>
+              </div>
+              <div class="project-links">
+                <a href="https://prime-vectors.onrender.com/docs" target="_blank" rel="noopener" class="proj-link-primary">Live API Docs &nearr;</a>
+                <a href="roofwise-deck.html" class="proj-link">Presentation Deck &rarr;</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2: Manoj Jewellers -->
+          <article class="project-card spotlight-card reveal" data-category="web">
+            <div class="project-preview preview-jewel" aria-hidden="true">
+              <div class="mock-bar">
+                <span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span>
+                <span class="mock-url mono">manoj-jewellers / index.html</span>
+              </div>
+              <div class="mock-jewel-body">
+                <div class="mj-hero">
+                  <span class="mj-kicker">JAIPUR COLLECTION</span>
+                  <strong>Gold &middot; Silver &middot; Diamond</strong>
+                </div>
+                <div class="mj-cats">
+                  <span>Rings</span>
+                  <span>Bangles</span>
+                  <span>Necklaces</span>
+                  <span>Earrings</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-content">
+              <div class="project-meta-row">
+                <span class="mono project-cat">Web Development &middot; Multi-page</span>
+                <span class="pill-muted mono">Local Site</span>
+              </div>
+              <h3>Manoj Jewellers Website</h3>
+              <p>
+                A responsive multi-page catalogue website for a Jaipur jewellery store featuring
+                dedicated pages for Gold, Silver, Diamond, Rings, Bangles, Necklaces, and Earrings.
+                Hand-coded with clean HTML, CSS, and vanilla JavaScript for fast loads.
+              </p>
+              <div class="chip-wrap compact">
+                <span class="chip mono">HTML5</span>
+                <span class="chip mono">CSS3</span>
+                <span class="chip mono">Vanilla JS</span>
+                <span class="chip mono">Responsive</span>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com/jangidgaurav51jg-oss/Manoj-Jeweller-Website" target="_blank" rel="noopener" class="proj-link-primary">Source Code &nearr;</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3: DevOps Practice Lab -->
+          <article class="project-card spotlight-card reveal" data-category="devops">
+            <div class="project-preview preview-devops" aria-hidden="true">
+              <div class="mock-bar">
+                <span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span>
+                <span class="mock-url mono">~/devops-lab / ci-pipeline</span>
+              </div>
+              <div class="mock-pipe">
+                <div class="mp-node"><span>git</span></div>
+                <div class="mp-line"></div>
+                <div class="mp-node"><span>test</span></div>
+                <div class="mp-line"></div>
+                <div class="mp-node"><span>docker</span></div>
+                <div class="mp-line"></div>
+                <div class="mp-node active"><span>deploy</span></div>
+              </div>
+            </div>
+
+            <div class="project-content">
+              <div class="project-meta-row">
+                <span class="mono project-cat">DevOps &middot; Hands-on Lab</span>
+                <span class="pill-muted mono">Ongoing</span>
+              </div>
+              <h3>Container &amp; CI/CD Practice Lab</h3>
+              <p>
+                Self-hosted learning workspace focused on repeatable deployments: Dockerfiles,
+                Linux service setup, Git branching workflows, environment configs, and automated
+                deployment checks targeting cloud hosts like Render.
+              </p>
+              <div class="chip-wrap compact">
+                <span class="chip mono">Docker</span>
+                <span class="chip mono">Linux</span>
+                <span class="chip mono">GitHub Actions</span>
+                <span class="chip mono">Nginx</span>
+              </div>
+              <div class="project-links">
+                <a href="#" data-profile-link="github" target="_blank" rel="noopener" class="proj-link-primary">GitHub Profile &nearr;</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 4: DSA Log -->
+          <article class="project-card spotlight-card reveal" data-category="dsa">
+            <div class="project-preview preview-dsa" aria-hidden="true">
+              <div class="mock-bar">
+                <span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span>
+                <span class="mock-url mono">dsa / consistency-log</span>
+              </div>
+              <div class="mock-heatmap">
+                <span class="hm-1"></span><span class="hm-2"></span><span class="hm-0"></span><span class="hm-3"></span><span class="hm-2"></span><span class="hm-4"></span><span class="hm-1"></span><span class="hm-3"></span><span class="hm-2"></span><span class="hm-0"></span>
+                <span class="hm-2"></span><span class="hm-4"></span><span class="hm-3"></span><span class="hm-1"></span><span class="hm-3"></span><span class="hm-2"></span><span class="hm-4"></span><span class="hm-2"></span><span class="hm-1"></span><span class="hm-3"></span>
+                <span class="hm-0"></span><span class="hm-2"></span><span class="hm-3"></span><span class="hm-4"></span><span class="hm-1"></span><span class="hm-3"></span><span class="hm-2"></span><span class="hm-4"></span><span class="hm-3"></span><span class="hm-2"></span>
+              </div>
+            </div>
+
+            <div class="project-content">
+              <div class="project-meta-row">
+                <span class="mono project-cat">DSA &middot; Practice &amp; Notes</span>
+                <span class="pill-muted mono">In Progress</span>
+              </div>
+              <h3>Algorithms &amp; Problem Solving Log</h3>
+              <p>
+                Structured practice across arrays, sliding window, binary search, linked lists,
+                trees, graphs, greedy, and dynamic programming&mdash;focused on clean dry-runs and
+                optimizing time/space complexity for technical interviews.
+              </p>
+              <div class="chip-wrap compact">
+                <span class="chip mono">O(n log n)</span>
+                <span class="chip mono">Trees &amp; Graphs</span>
+                <span class="chip mono">DP</span>
+                <span class="chip mono">Recursion</span>
+              </div>
+              <div class="project-links">
+                <a href="#" data-profile-link="leetcode" target="_blank" rel="noopener" class="proj-link-primary">Coding Profile &nearr;</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hackathons & Education -->
+    <section class="section" id="journey">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker mono">04 / Journey</span>
+          <h2>Hackathons &amp; Education</h2>
+        </div>
+
+        <ol class="timeline">
+          <li class="timeline-item reveal">
+            <span class="tl-node active" aria-hidden="true"></span>
+            <div class="tl-card spotlight-card">
+              <div class="tl-top">
+                <span class="mono tl-date">2026 &middot; EN2-26</span>
+                <span class="pill-accent mono">Hackathon Build</span>
+              </div>
+              <h3>ROOFWISE / SolarScope 3D &mdash; Team PRIME VECTORS</h3>
+              <p>
+                Engineered and deployed a live FastAPI solar ROI backend verified across three
+                Jaipur demo sites (Vidyadhar Nagar Home, Sitapura Industrial Unit, and Arya College
+                Campus, Kukas), complete with technical slides and live API docs on Render.
+              </p>
+            </div>
+          </li>
+
+          <li class="timeline-item reveal">
+            <span class="tl-node" aria-hidden="true"></span>
+            <div class="tl-card spotlight-card">
+              <div class="tl-top">
+                <span class="mono tl-date">2024 &ndash; Present</span>
+                <span class="pill-muted mono">Events</span>
+              </div>
+              <h3>Active Hackathon Participant</h3>
+              <p>
+                Regularly competing in college and open hackathons&mdash;owning frontend builds,
+                API integration, quick deployments, and helping turn team ideas into clean live demos.
+              </p>
+            </div>
+          </li>
+
+          <li class="timeline-item reveal">
+            <span class="tl-node" aria-hidden="true"></span>
+            <div class="tl-card spotlight-card">
+              <div class="tl-top">
+                <span class="mono tl-date">B.Tech Student &middot; 6th Sem</span>
+                <span class="pill-muted mono">Education</span>
+              </div>
+              <h3>Arya College of Engineering, Kukas, Jaipur</h3>
+              <p>
+                Pursuing B.Tech with active self-study in DevOps practices, operating systems,
+                computer networks, web development, and Data Structures &amp; Algorithms.
+              </p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-shell spotlight-card reveal">
+          <div class="contact-left">
+            <span class="section-kicker mono">05 / Contact</span>
+            <h2>Let&rsquo;s build something solid.</h2>
+            <p class="contact-copy">
+              Open to DevOps &amp; Web Development internships, freelance websites, or teaming up
+              for the next hackathon. Reach out directly below.
+            </p>
+
+            <div class="email-strip">
+              <span class="mono" id="emailText">your.email@example.com</span>
+              <button type="button" class="copy-pill mono" id="copyEmailBtn">Copy</button>
+            </div>
+            <p class="setup-tip" id="configNote">
+              Tip: Replace placeholder email and links inside <code>script.js</code> (top <code>PROFILE</code> object).
+            </p>
+
+            <div class="social-chips mono">
+              <a href="#" data-profile-link="github" target="_blank" rel="noopener">GitHub &nearr;</a>
+              <a href="#" data-profile-link="linkedin" target="_blank" rel="noopener">LinkedIn &nearr;</a>
+              <a href="#" data-profile-link="leetcode" target="_blank" rel="noopener">DSA Profile &nearr;</a>
+            </div>
+          </div>
+
+          <form class="contact-form" id="contactForm" novalidate>
+            <div class="field">
+              <label for="fName">Name</label>
+              <input id="fName" name="name" type="text" placeholder="Your name" required>
+            </div>
+            <div class="field">
+              <label for="fEmail">Email</label>
+              <input id="fEmail" name="email" type="email" placeholder="you@example.com" required>
+            </div>
+            <div class="field">
+              <label for="fMsg">Message</label>
+              <textarea id="fMsg" name="message" rows="4" placeholder="Internship role, website project, or hackathon invite..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">Send Message</button>
+            <p class="form-status mono" id="formStatus" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner mono">
+      <span>&copy; <span id="year">2026</span> Gaurav Jangid &middot; Jaipur, IN</span>
+      <div class="footer-right">
+        <button type="button" class="footer-cmd" id="footerCmdBtn">Press Ctrl+K</button>
+        <a href="#top">Back to top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Command Palette (Ctrl+K) -->
+  <div class="cmd-backdrop" id="cmdBackdrop" hidden>
+    <div class="cmd-dialog" role="dialog" aria-modal="true" aria-label="Quick navigation">
+      <div class="cmd-input-wrap">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input type="text" id="cmdInput" placeholder="Jump to section or run action..." autocomplete="off">
+        <button type="button" class="cmd-esc mono" id="cmdCloseBtn">ESC</button>
+      </div>
+      <ul class="cmd-list" id="cmdList" role="listbox">
+        <li data-action="scroll" data-target="#about"><span>Go to About</span><kbd>01</kbd></li>
+        <li data-action="scroll" data-target="#skills"><span>Go to Skills</span><kbd>02</kbd></li>
+        <li data-action="scroll" data-target="#projects"><span>Go to Projects</span><kbd>03</kbd></li>
+        <li data-action="scroll" data-target="#journey"><span>Go to Hackathons &amp; Education</span><kbd>04</kbd></li>
+        <li data-action="scroll" data-target="#contact"><span>Go to Contact</span><kbd>05</kbd></li>
+        <li data-action="copy-email"><span>Copy Email Address</span><kbd>E</kbd></li>
+        <li data-action="toggle-theme"><span>Toggle Light / Dark Theme</span><kbd>T</kbd></li>
+        <li data-action="external" data-target="https://prime-vectors.onrender.com/docs"><span>Open ROOFWISE Live API Docs</span><kbd>&nearr;</kbd></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
 </body>
 </html>
